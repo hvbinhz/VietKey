@@ -2,7 +2,7 @@
 name = "vietremote"
 version = "2.2.0"
 edition = "2021"
-repository = "https://github.com/binhunicorps/VietRemote"
+repository = "https://github.com/hvbinhz/VietKey"
 description = "Bộ gõ tiếng Việt dùng được khi điều khiển từ xa (TeamViewer, UltraViewer, Chrome Remote Desktop...)"
 
 [dependencies]
