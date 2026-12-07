@@ -1,0 +1,5 @@
+/target
+# file chạy phát hành qua GitHub Releases, không đưa vào mã nguồn
+*.exe
+*.exe.sha256
+VietRemote-log.txt

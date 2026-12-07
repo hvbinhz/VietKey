@@ -1,0 +1,88 @@
+VIETREMOTE - GÕ TIẾNG VIỆT KHI ĐIỀU KHIỂN TỪ XA
+================================================
+
+Vì sao EVKey/Unikey lỗi khi remote?
+  Phần mềm remote (Chrome Remote Desktop, UltraViewer, TeamViewer...) đưa phím vào máy
+  bị điều khiển dưới dạng "phím giả lập". EVKey bỏ qua loại phím này, và nếu phím được gửi
+  dưới dạng chữ Unicode thì không bộ gõ thông thường nào ghép dấu được.
+  VietRemote xử lý được cả 3 kiểu phím: mã phím (VK), scan code và chữ Unicode.
+
+CÁCH DÙNG (chép VietRemote.exe sang cả hai máy)
+-----------------------------------------------
+1. Máy BỊ điều khiển (máy remote vào):
+   - Thoát EVKey/Unikey/OpenKey trên máy này.
+   - Chạy VietRemote.exe, chuột phải icon -> bật "Khởi động cùng Windows".
+   - Nên chạy bằng "Run as administrator" để gõ được cả vào cửa sổ quyền Admin.
+
+2. Máy ĐIỀU KHIỂN (máy bạn ngồi gõ):
+   - Cách tốt nhất: chạy VietRemote.exe. Bạn VẪN giữ được EVKey/Unikey để gõ bình thường;
+     khi cửa sổ remote được chọn, VietRemote tự gửi phím thô sang (icon chuyển thành chữ R
+     màu xanh) và máy bên kia tự ghép dấu.
+   - Nếu không cài VietRemote ở máy này: cứ dùng bộ gõ bất kỳ. Nếu bộ gõ đó gửi chữ có dấu
+     sang thì VietRemote bên kia tự nhường (icon V màu cam), không ghép chồng. Một số phần
+     mềm remote làm rơi chữ có dấu; khi đó hãy cài VietRemote ở máy này hoặc tắt bộ gõ ở đây.
+
+Ý NGHĨA ICON Ở KHAY HỆ THỐNG
+  V đỏ   : đang gõ tiếng Việt
+  E xám  : tiếng Anh (bấm Ctrl+Shift hoặc click trái icon để bật/tắt)
+  V cam  : đang nhường bộ gõ của máy khách (tự hết sau 60 giây không thấy chữ có dấu gửi sang)
+  R xanh : đang ở cửa sổ remote, chỉ chuyển tiếp phím thô sang máy kia
+
+CỬA SỔ REMOTE TỰ NHẬN BIẾT
+  TeamViewer, UltraViewer, AnyDesk, RustDesk, Remote Desktop (mstsc), VNC, Parsec, Splashtop,
+  ScreenConnect, Supremo, Ammyy, NoMachine; trình duyệt có tiêu đề chứa "Remote Desktop".
+  Chrome Remote Desktop trong Chrome/Edge/Cốc Cốc: tự nhận theo địa chỉ trang
+  (remotedesktop.google.com/.../session), kể cả khi tiêu đề tab chỉ là tên máy.
+  Nếu vẫn không nhận (vd dùng Firefox): mở cửa sổ remote -> chuột phải icon ->
+  Cửa sổ remote -> "Đánh dấu là remote".
+
+  LƯU Ý: ở cửa sổ remote, máy này chỉ gửi phím thô sang. Máy bên kia phải chạy VietRemote
+  (và thoát EVKey/Unikey ở máy đó) thì mới ra chữ có dấu.
+
+TIỆN ÍCH (chuột phải icon -> Tiện ích)
+  Viết hoa chữ cái đầu câu (mặc định bật)
+    Tự viết hoa chữ đầu tiên sau ". ", "! ", "? " và sau khi xuống dòng (Enter).
+  Tự khôi phục từ không phải tiếng Việt (mặc định bật)
+    Gõ "windows", "google", "text" rồi nhấn dấu cách sẽ trả lại đúng chữ đã gõ,
+    không còn "ưindows". Từ nào vô tình trùng một tiếng Việt có thật (vd "mix" -> "mĩ")
+    thì vẫn giữ tiếng Việt.
+  Gõ tắt (mặc định bật)
+    Gõ chữ tắt rồi nhấn dấu cách, Enter hoặc dấu câu: ko -> không, dc -> được,
+    vn -> Việt Nam... Viết hoa theo chữ tắt: Ko -> Không, KO -> KHÔNG.
+    "Sửa bảng gõ tắt…" mở file trong Notepad, mỗi dòng một mục dạng:  chữ tắt = nội dung
+    Lưu file là áp dụng ngay. File nằm ở %APPDATA%\VietRemote\gotat.txt
+  Nhớ Việt/Anh theo từng ứng dụng (mặc định tắt)
+    Bật/tắt tiếng Việt ở ứng dụng nào thì lần sau quay lại ứng dụng đó sẽ tự về đúng
+    chế độ ấy. Ví dụ: tắt ở cửa sổ lệnh, bật ở Zalo, Word.
+  Sửa lỗi gợi ý tự điền (mặc định bật)
+    Thanh địa chỉ Chrome/Edge, Excel, hộp Run... tự điền và bôi đen phần gợi ý ("ma" thành
+    "ma|ps.google.com"), làm chữ bị lặp kiểu "maã". VietRemote xoá phần bôi đen trước khi
+    đặt dấu nên ra đúng "mã". Nếu ứng dụng nào bị mất thêm một chữ khi gõ dấu, tắt mục này.
+
+CẬP NHẬT BẢN MỚI (chuột phải icon -> Cập nhật)
+  VietRemote tự kiểm tra bản mới trên GitHub mỗi ngày một lần. Khi có bản mới sẽ hiện thông báo;
+  bấm vào thông báo (hoặc chuột phải icon -> "Cập nhật lên bản ...") là tự tải, thay file và
+  khởi động lại. Cài đặt và bảng gõ tắt giữ nguyên.
+  File tải về được kiểm tra mã SHA-256 trước khi thay. Nếu VietRemote nằm trong thư mục cần
+  quyền Admin (vd C:\Program Files) thì hãy chạy bằng quyền Admin, hoặc tải tay từ
+  "Mở trang tải về (GitHub)". Tắt tự kiểm tra: bỏ chọn "Tự kiểm tra bản mới mỗi ngày".
+  Việc kiểm tra chỉ hỏi GitHub số phiên bản mới nhất, không gửi dữ liệu gì của bạn.
+
+KHI VẪN LỖI
+  Chuột phải icon -> "Ghi log chẩn đoán 60 giây", gõ thử "vieejt nam" ở chỗ bị lỗi.
+  File VietRemote-log.txt sẽ xuất hiện trên Desktop. Log chỉ ghi loại phím (phím thật hay
+  giả lập, chữ thường hay chữ có dấu gửi sẵn), KHÔNG ghi bạn đã gõ chữ gì.
+
+PHẦN MỀM DIỆT VIRUS BÁO NHẦM?
+  Bộ gõ nào cũng phải theo dõi phím bấm và tự gửi phím, giống cách keylogger làm, nên đôi khi
+  bị báo nhầm (EVKey, Unikey cũng từng bị). VietRemote không lưu chữ đã gõ và chỉ kết nối
+  GitHub để kiểm tra bản mới.
+  Cách xử lý: thêm VietRemote.exe vào danh sách tin cậy (Exclusions) của phần mềm diệt virus,
+  hoặc gửi file cho hãng để báo nhầm (Kaspersky: opentip.kaspersky.com).
+
+BUILD LẠI TỪ MÃ NGUỒN
+  Cần Rust và MSVC Build Tools. Trong thư mục này chạy:
+    cargo build --release
+  File chạy: target\release\vietremote.exe (đã kèm icon và thông tin phiên bản).
+  Nếu Windows Security báo "Controlled folder access" chặn cargo.exe, build ra thư mục khác:
+    set CARGO_TARGET_DIR=%TEMP%\vietremote-target
